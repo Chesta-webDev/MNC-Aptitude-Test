@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online MCQ Examination</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">Exam<span>Portal</span></div>
+        <div class="header-label">ONLINE ASSESSMENT SYSTEM</div>
+    </header>
+
+    <main class="container">
+
+        <!-- INSTRUCTION PAGE -->
+        <section id="instructionPage" class="card instruction-page">
+            <div class="eyebrow">GENERAL APTITUDE ASSESSMENT</div>
+            <h1>MNC Placement Mock Test</h1>
+            <p class="subtitle">
+                Test your aptitude, reasoning and English knowledge.
+            </p>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <span>Total Questions</span>
+                    <strong id="totalQuestions">10</strong>
+                </div>
+                <div class="info-box">
+                    <span>Duration</span>
+                    <strong>10 Minutes</strong>
+                </div>
+                <div class="info-box">
+                    <span>Maximum Marks</span>
+                    <strong id="maximumMarks">10</strong>
+                </div>
+                <div class="info-box">
+                    <span>Negative Marking</span>
+                    <strong>None</strong>
+                </div>
+            </div>
+
+            <h3>Examination Instructions</h3>
+            <ul class="instructions">
+                <li>The examination contains 10 MCQ questions.</li>
+                <li>Each question carries exactly 1 mark.</li>
+                <li>There is no negative marking.</li>
+                <li>The timer starts when you click Start Test.</li>
+                <li>You can change your answers before submission.</li>
+                <li>Use Previous and Next to navigate between questions.</li>
+                <li>You can also navigate using the question palette.</li>
+                <li>The test will automatically submit when time expires.</li>
+                <li>Answers cannot be changed after submission.</li>
+            </ul>
+
+            <div class="marking-scheme">
+                <strong>Marking Scheme</strong>
+                <p>Correct Answer: +1 Mark</p>
+                <p>Incorrect Answer: 0 Marks</p>
+                <p>Unattempted Question: 0 Marks</p>
+            </div>
+
+            <label class="agreement">
+                <input type="checkbox" id="agreeCheckbox">
+                I have read and understood the instructions.
+            </label>
+
+            <button id="startBtn" class="primary-btn" disabled>
+                Start Test →
+            </button>
+        </section>
+
+
+        <!-- EXAMINATION PAGE -->
+        <section id="examPage" class="hidden">
+
+            <div class="exam-header card">
+                <div>
+                    <div class="eyebrow">ONLINE EXAMINATION</div>
+                    <h2>MNC Placement Mock Test</h2>
+                </div>
+
+                <div class="timer-box">
+                    <span>TIME LEFT</span>
+                    <strong id="timer">10:00</strong>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div id="progressBar"></div>
+            </div>
+
+            <div class="exam-layout">
+
+                <!-- QUESTION AREA -->
+                <div class="card question-section">
+
+                    <div class="question-top">
+                        <span id="questionNumber">Question 1 of 10</span>
+                        <span>1 Mark</span>
+                    </div>
+
+                    <h3 id="questionText"></h3>
+
+                    <div id="optionsContainer"></div>
+
+                    <div class="navigation-buttons">
+                        <button id="previousBtn" class="secondary-btn">
+                            ← Previous
+                        </button>
+
+                        <button id="nextBtn" class="primary-btn">
+                            Next →
+                        </button>
+                    </div>
+
+                    <button id="submitBtn" class="submit-btn">
+                        Submit Examination
+                    </button>
+
+                </div>
+
+
+                <!-- QUESTION PALETTE -->
+                <aside class="card palette-section">
+
+                    <h3>Question Palette</h3>
+                    <p class="muted">Select a question to navigate.</p>
+
+                    <div id="questionPalette"></div>
+
+                    <div class="legend">
+                        <p><span class="legend-box answered"></span> Answered</p>
+                        <p><span class="legend-box unanswered"></span> Unanswered</p>
+                        <p><span class="legend-box current"></span> Current</p>
+                    </div>
+
+                    <div class="attempt-summary">
+                        <p>
+                            Answered
+                            <strong id="answeredCount">0</strong>
+                        </p>
+                        <p>
+                            Unanswered
+                            <strong id="unansweredCount">10</strong>
+                        </p>
+                    </div>
+
+                </aside>
+
+            </div>
+        </section>
+
+
+        <!-- RESULT PAGE -->
+        <section id="resultPage" class="hidden">
+
+            <div class="card result-header">
+                <div class="eyebrow">ASSESSMENT COMPLETED</div>
+                <h1>Your Result Dashboard</h1>
+
+                <div id="percentage">0%</div>
+
+                <div class="result-progress">
+                    <div id="resultProgressBar"></div>
+                </div>
+
+                <p id="performanceMessage"></p>
+
+                <h3 id="finalScore">0 / 10</h3>
+            </div>
+
+
+            <div class="result-grid">
+
+                <div class="info-box">
+                    <span>Total Questions</span>
+                    <strong id="resultTotal">10</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Attempted</span>
+                    <strong id="resultAttempted">0</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Unattempted</span>
+                    <strong id="resultUnattempted">10</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Correct Answers</span>
+                    <strong id="resultCorrect" class="green">0</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Incorrect Answers</span>
+                    <strong id="resultIncorrect" class="red">0</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Total Marks</span>
+                    <strong id="resultMarks">0 / 10</strong>
+                </div>
+
+            </div>
+
+
+            <div class="card time-analysis">
+                <h3>Time Analysis</h3>
+
+                <div class="time-grid">
+                    <div>
+                        <span>Time Taken</span>
+                        <strong id="timeTaken">00:00</strong>
+                    </div>
+
+                    <div>
+                        <span>Time Remaining</span>
+                        <strong id="timeRemaining">00:00</strong>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="card review-section">
+                <h3>Question-wise Review</h3>
+                <div id="reviewContainer"></div>
+            </div>
+
+            <button id="restartBtn" class="primary-btn restart-btn">
+                Restart Test ↻
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Online Assessment System | Practice Examination
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
